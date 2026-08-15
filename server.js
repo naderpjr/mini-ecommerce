@@ -1,9 +1,13 @@
+require("dotenv").config();
+
 const express = require("express");
 const path = require("path");
 
+const db = require("./db");
+
 const app = express();
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 //middleware
 app.use(express.json());
@@ -11,27 +15,22 @@ app.use(express.json());
 //server static file
 app.use(express.static(path.join(__dirname, "public")));
 
-app.get("/api/products", (req, res) => {
+app.get("/api/products", async (req, res) => {
 
-    const products = [
-        {
-            id: 1,
-            name: "MacBook Pro",
-            price: 1800
-        },
-        {
-            id: 2,
-            name: "Mechanical Keyboard",
-            price: 120
-        },
-        {
-            id: 3,
-            name: "Wireless Mouse",
-            price: 60
-        }
-    ];
+    try {
 
-    res.json(products);
+        const [products] = await db.query(
+            "SELECT * FROM products"
+        );
+        res.json(products);
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: "Database error"
+        });
+    }
 });
 
 app.listen(PORT, () => {
