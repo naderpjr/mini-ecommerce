@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mini Store</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Mini Store</h1>
+
+            <nav>
+                <a href="/">Home</a>
+                <a href="/products">Products API</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Express Store</p>
+
+                <h2>Build your own store backend.</h2>
+
+                <p>
+                    A small e-commerce application powered by
+                    Node.js, Express and MySQL.
+                </p>
+
+                <button id="loadProducts">
+                    Load Products
+                </button>
+            </div>
+        </section>
+
+        <section class="products-section">
+
+            <div class="section-header">
+                <h2>Products</h2>
+                <span id="productCount">0 products</span>
+            </div>
+
+            <div id="products" class="products">
+            
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/app.js"></script>
+
+</body>
+
+</html>
