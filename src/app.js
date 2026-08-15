@@ -3,6 +3,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 import productRoutes from "./routes/product.routes.js";
+import { errorHandler } from "./middleware/error.middleware.js";
 
 const app = express();
 
@@ -18,5 +19,7 @@ app.use(
 );
 
 app.use("/api/products", productRoutes);
+
+app.use(errorHandler);
 
 export default app;
