@@ -9,9 +9,12 @@ import {
     validateProduct
 } from "../middleware/validate.middleware.js";
 
+import { asyncHandler } from "../middleware/asyncHandler.js";
+
 const router = express.Router();
 
-router.get("/", getProducts);
-router.post("/", validateProduct, createProduct);
+router.get("/", asyncHandler(getProducts));
+
+router.post("/", validateProduct, asyncHandler(createProduct));
 
 export default router;

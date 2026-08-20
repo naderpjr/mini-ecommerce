@@ -16,6 +16,8 @@ export const getAllProducts = async () => {
     );
 
     return products;
+
+
 };
 
 export const createProduct = async ({

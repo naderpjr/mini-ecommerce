@@ -4,36 +4,23 @@ import {
 } from "../services/product.service.js";
 
 export const getProducts = async (req, res) => {
-    try {
-        const products = await getAllProducts();
 
-        res.json(products);
-    } catch (error) {
-        console.error(error);
+    const products = await getAllProducts();
 
-        res.status(500).json({
-            message: "Internal server error"
-        });
-    }
+    res.json(products);
 };
 
 export const createProduct = async (req, res) => {
-    try {
-        const { name, description, price, stock } = req.body;
 
-        const productId = await createProductService({
-            name, description, price, stock
-        });
+    const { name, description, price, stock } = req.body;
 
-        res.status(201).json({
-            message: "Product created successfully",
-            productId
-        })
-    } catch (error) {
-        console.error(error);
+    const productId = await createProductService({
+        name, description, price, stock
+    });
 
-        res.status(500).json({
-            message: "Internal server error"
-        })
-    }
+    res.status(201).json({
+        message: "Product created successfully",
+        productId
+    })
+
 }
