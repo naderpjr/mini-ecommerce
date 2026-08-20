@@ -1,54 +1,29 @@
 import { AppError } from "./AppError.js";
 
-export const validateProduct = (req, res, next) => {
-    const { name, price, stock } = req.body;
+export const validate = (schema) => {
+    return (req, res, next) => {
+        const result = schema.safeParse(req.body);
 
-    if (!name || typeof name !== "string") {
-        return next(
-            new AppError("Product name is Required", 400)
-        )
+        if (!result.success) {
+
+            const errors = result.error.issues.map((issue) => ({
+                field: issue.path.join("."),
+                message: issue.message
+            }));
+
+
+            return next(
+                new AppError(
+                    "Validation failed",
+                    400,
+                    errors
+                )
+            );
+
+        }
+
+        req.body = result.data;
+
+        next();
     }
-
-
-    if (price === undefined || typeof price !== "number") {
-
-        return next(
-            new AppError(
-                "Price must be a number",
-                400
-            )
-        );
-
-    }
-
-
-    if (price < 0) {
-
-        return next(
-            new AppError(
-                "Price cannot be negative",
-                400
-            )
-        );
-
-    }
-
-
-    if (
-        stock !== undefined &&
-        (!Number.isInteger(stock) || stock < 0)
-    ) {
-
-        return next(
-            new AppError(
-                "Stock must be a positive integer",
-                400
-            )
-        );
-
-    }
-
-
-    next();
-
 }
